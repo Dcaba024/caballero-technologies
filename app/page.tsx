@@ -191,10 +191,10 @@ export default function HomePage() {
               For partnerships, product inquiries, or business opportunities, contact Caballero Technologies.
             </p>
             <a
-              href="mailto:hello@caballerotechnologies.com"
+              href="mailto:contact@caballerotechnologies.com"
               className="mt-8 inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
             >
-              hello@caballerotechnologies.com
+              contact@caballerotechnologies.com
             </a>
           </div>
         </section>
