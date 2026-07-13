@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(curl -sf http://localhost:3001)",
+      "Bash(break)",
+      "Bash(which chromium-cli *)",
+      "Read(//usr/local/bin/**)",
+      "Bash(npx --yes playwright --version)",
+      "Bash(find / -maxdepth 4 -iname \"*chromium-cli*\")",
+      "Read(//private/tmp/claude-501/bundled-skills/**)",
+      "Bash(npx --yes playwright install chromium --with-deps)",
+      "Bash(node /private/tmp/claude-501/-Users-dylan-Documents-caballerotech/bd04552d-b9b9-4ef9-bc36-54806862a67c/scratchpad/drive.mjs)"
+    ]
+  }
+}

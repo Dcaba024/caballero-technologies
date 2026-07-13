@@ -1,2 +1,7 @@
 node_modules/
 .next/
+*.tsbuildinfo
+
+# env files (except example)
+.env*
+!.env.example
