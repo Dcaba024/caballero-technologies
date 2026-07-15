@@ -5,11 +5,13 @@ const isDev = process.env.NODE_ENV === 'development';
 // is required locally. Production builds never emit eval, so it's omitted there.
 const contentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''};
+  script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://*.clerk.accounts.dev https://clerk.caballerotechnologies.com https://accounts.caballerotechnologies.com https://challenges.cloudflare.com;
   style-src 'self' 'unsafe-inline';
-  img-src 'self' data: blob:;
+  img-src 'self' data: blob: https://img.clerk.com;
   font-src 'self' data:;
-  connect-src 'self'${isDev ? ' ws://localhost:* http://localhost:*' : ''};
+  connect-src 'self'${isDev ? ' ws://localhost:* http://localhost:*' : ''} https://*.clerk.accounts.dev https://clerk.caballerotechnologies.com https://accounts.caballerotechnologies.com;
+  worker-src 'self' blob:;
+  frame-src 'self' https://challenges.cloudflare.com;
   frame-ancestors 'none';
   base-uri 'self';
   form-action 'self';
@@ -33,6 +35,9 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'img.clerk.com' }],
+  },
   async headers() {
     return [
       {

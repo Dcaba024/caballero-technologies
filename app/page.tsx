@@ -1,10 +1,12 @@
 import Image from 'next/image';
+import { currentUser } from '@clerk/nextjs/server';
 import cabatechLogo from './assets/cabatech.png';
 import ContactForm from './components/ContactForm';
 import SiteHeader from './components/SiteHeader';
 import Reveal, { RevealGroup, RevealItem } from './components/Reveal';
 import CircuitBackground from './components/CircuitBackground';
 import CornerBrackets from './components/CornerBrackets';
+import { isAdminEmail } from './lib/clientWebsites';
 
 const ventures = [
   {
@@ -71,8 +73,11 @@ const operatingSignals = [
 
 const studioPrinciples = ['Design systems', 'Product engineering', 'Launch discipline'];
 
-export default function HomePage() {
+export default async function HomePage() {
   const currentYear = new Date().getFullYear();
+  const user = await currentUser();
+  const primaryEmail = user?.emailAddresses.find((e) => e.id === user.primaryEmailAddressId)?.emailAddress;
+  const isAdmin = isAdminEmail(primaryEmail);
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#02050d] text-slate-100">
@@ -86,7 +91,7 @@ export default function HomePage() {
       </div>
 
       <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-4 sm:px-8 sm:py-6 lg:px-10">
-        <SiteHeader />
+        <SiteHeader isAdmin={isAdmin} />
 
         <section id="top" className="grid gap-8 py-10 sm:py-14 lg:min-h-[calc(100vh-6rem)] lg:grid-cols-[0.95fr_0.85fr] lg:items-center lg:gap-10 lg:py-20">
           <Reveal className="relative mx-auto w-full max-w-[20rem] sm:max-w-[30rem] lg:order-last lg:max-w-none" delay={0.15} y={16}>
@@ -269,19 +274,11 @@ export default function HomePage() {
 
         <section id="contact" className="border-t border-white/10 py-12 sm:py-16">
           <Reveal className="rounded-lg border border-sky-300/20 bg-[#050a14]/85 p-5 text-slate-100 shadow-soft sm:p-8">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <p className="font-mono text-sm font-semibold uppercase tracking-wider text-sky-200">// Contact</p>
-                <h2 className="mt-4 max-w-2xl text-2xl font-semibold text-white sm:text-4xl">
-                  For partnerships, product inquiries, or business opportunities.
-                </h2>
-              </div>
-              <a
-                href="mailto:contact@caballerotechnologies.com"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-sky-200/40 bg-sky-300 px-4 py-3 text-center text-sm font-semibold text-slate-950 transition-all duration-200 ease-snap hover:-translate-y-0.5 hover:bg-white hover:shadow-glow sm:w-auto sm:px-5"
-              >
-                <span className="break-all sm:break-normal">contact@caballerotechnologies.com</span>
-              </a>
+            <div>
+              <p className="font-mono text-sm font-semibold uppercase tracking-wider text-sky-200">// Contact</p>
+              <h2 className="mt-4 max-w-2xl text-2xl font-semibold text-white sm:text-4xl">
+                For partnerships, product inquiries, or business opportunities.
+              </h2>
             </div>
             <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-300">
               If you are interested in founder-led technology work, AI strategy, or digital product development, get in touch to explore how we can build the right solution.

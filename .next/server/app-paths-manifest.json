@@ -1,9 +1,13 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
-  "/robots.txt/route": "app/robots.txt/route.js",
-  "/sitemap.xml/route": "app/sitemap.xml/route.js",
   "/page": "app/page.js",
+  "/robots.txt/route": "app/robots.txt/route.js",
+  "/sign-in/[[...sign-in]]/page": "app/sign-in/[[...sign-in]]/page.js",
+  "/sign-up/[[...sign-up]]/page": "app/sign-up/[[...sign-up]]/page.js",
+  "/sitemap.xml/route": "app/sitemap.xml/route.js",
   "/api/contact/route": "app/api/contact/route.js",
+  "/admin/page": "app/admin/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
   "/icon.png/route": "app/icon.png/route.js",
   "/opengraph-image.png/route": "app/opengraph-image.png/route.js"
 }

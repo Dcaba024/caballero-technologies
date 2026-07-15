@@ -3,16 +3,17 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
+import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs';
 import cabatechLogo from '../assets/cabatech.png';
 
 const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#companies', label: 'Companies' },
-  { href: '#focus', label: 'Focus' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#about', label: 'About' },
+  { href: '/#companies', label: 'Companies' },
+  { href: '/#focus', label: 'Focus' },
+  { href: '/#contact', label: 'Contact' },
 ];
 
-export default function SiteHeader() {
+export default function SiteHeader({ isAdmin = false }: { isAdmin?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -43,7 +44,7 @@ export default function SiteHeader() {
       }`}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <a href="#top" className="flex items-center gap-3 text-white" aria-label="Caballero Technologies home">
+        <a href="/" className="flex items-center gap-3 text-white" aria-label="Caballero Technologies home">
           <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-sky-300/20 bg-black sm:h-12 sm:w-12">
             <Image src={cabatechLogo} alt="Caballero Technologies logo" className="h-full w-full object-contain" />
           </div>
@@ -63,11 +64,49 @@ export default function SiteHeader() {
             ))}
           </nav>
           <a
-            href="#contact"
+            href="/#contact"
             className="hidden min-h-12 items-center justify-center rounded-lg border border-sky-200/40 bg-sky-300 px-4 py-2 text-sm font-semibold text-slate-950 transition-all duration-200 ease-snap hover:-translate-y-0.5 hover:bg-white hover:shadow-glow sm:inline-flex"
           >
             Get in touch
           </a>
+
+          <SignedOut>
+            <div className="hidden items-center gap-2 sm:flex">
+              <SignInButton mode="modal">
+                <button
+                  type="button"
+                  className="min-h-12 rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-white transition hover:border-sky-300/40"
+                >
+                  Sign in
+                </button>
+              </SignInButton>
+              <SignUpButton mode="modal">
+                <button
+                  type="button"
+                  className="min-h-12 rounded-lg border border-sky-200/40 bg-sky-300 px-4 py-2 text-sm font-semibold text-slate-950 transition-all duration-200 ease-snap hover:-translate-y-0.5 hover:bg-white hover:shadow-glow"
+                >
+                  Sign up
+                </button>
+              </SignUpButton>
+            </div>
+          </SignedOut>
+          <SignedIn>
+            <a
+              href="/dashboard"
+              className="hidden min-h-12 items-center justify-center rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-white transition hover:border-sky-300/40 sm:inline-flex"
+            >
+              Dashboard
+            </a>
+            {isAdmin && (
+              <a
+                href="/admin"
+                className="hidden min-h-12 items-center justify-center rounded-lg border border-sky-200/40 px-4 py-2 text-sm font-semibold text-sky-200 transition hover:border-sky-300/70 hover:text-white sm:inline-flex"
+              >
+                Admin
+              </a>
+            )}
+            <UserButton />
+          </SignedIn>
 
           <button
             type="button"
